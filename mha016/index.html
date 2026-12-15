@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="PBRental — a simulated shared power bank rental network for the Yunnan University software engineering prototype.">
+  <title>PBRental — Power bank rental network</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M17 5 8 18h6l-1 9 9-13h-6z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/stations" aria-label="PBRental home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13.4 2 4.8 13.3h5.3L9 22l8.9-11.8h-5.5L13.4 2Z"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">PBRental</span>
+        <span class="brand-tagline">Power bank rental network · Kunming</span>
+      </span>
+    </a>
+    <span class="proto-badge" title="University software engineering prototype — all payments are simulated">Prototype</span>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-actions">
+      <a class="btn ghost sm admin-shortcut" id="admin-shortcut" href="#/admin" hidden>Operator console</a>
+      <div class="user-chip" id="user-chip" hidden></div>
+      <button type="button" class="icon-btn" id="signout" hidden aria-label="Sign out" title="Sign out">
+        <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5"/>
+          <path d="M15 8l4 4-4 4M19 12H9"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-scroll">
+        <div class="nav-group">
+          <div class="nav-label">Renter</div>
+          <a class="nav-link" href="#/stations" data-nav="/stations">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.05 7-11a7 7 0 1 0-14 0c0 4.95 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <span>Stations</span>
+          </a>
+          <a class="nav-link" href="#/session" data-nav="/session">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+            <span>Active rental</span>
+          </a>
+          <a class="nav-link" href="#/return" data-nav="/return">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9.5a6.5 6.5 0 0 1 0 13H9"/></svg>
+            <span>Return</span>
+          </a>
+          <a class="nav-link" href="#/history" data-nav="/history">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+            <span>History</span>
+          </a>
+          <a class="nav-link" href="#/wallet" data-nav="/wallet">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/><path d="M6 6V5a2 2 0 0 1 2-2h8"/></svg>
+            <span>Wallet</span>
+          </a>
+        </div>
+
+        <div class="nav-group nav-group-admin">
+          <div class="nav-label">Operator</div>
+          <a class="nav-link" href="#/admin" data-nav="/admin">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-link" href="#/admin/stations" data-nav="/admin/stations">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.05 7-11a7 7 0 1 0-14 0c0 4.95 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <span>Stations</span>
+          </a>
+          <a class="nav-link" href="#/admin/banks" data-nav="/admin/banks">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="15" height="10" rx="2.4"/><path d="M20.5 10v4"/><path d="M7 10.5v3M10.5 10.5v3"/></svg>
+            <span>Power banks</span>
+          </a>
+          <a class="nav-link" href="#/admin/rentals" data-nav="/admin/rentals">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>
+            <span>Rentals</span>
+          </a>
+          <a class="nav-link" href="#/admin/settings" data-nav="/admin/settings">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.4"/><circle cx="9" cy="17" r="2.4"/></svg>
+            <span>Settings</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-foot">
+        <span class="chip">Simulation only</span>
+        <p>Payments, QR scanning and GPS are simulated. No real money or camera is used.</p>
+      </div>
+    </aside>
+
+    <main id="app" class="main" tabindex="-1">
+      <noscript>
+        <div class="card card-pad">
+          <h2>JavaScript required</h2>
+          <p>PBRental is a browser-only prototype. Please enable JavaScript to use the application.</p>
+        </div>
+      </noscript>
+    </main>
+  </div>
+
+  <nav class="bottomnav" id="bottomnav" aria-label="Renter navigation">
+    <a href="#/stations" data-nav="/stations">
+      <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.05 7-11a7 7 0 1 0-14 0c0 4.95 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      <span>Stations</span>
+    </a>
+    <a href="#/session" data-nav="/session">
+      <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+      <span>Session</span>
+    </a>
+    <a href="#/return" data-nav="/return">
+      <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9.5a6.5 6.5 0 0 1 0 13H9"/></svg>
+      <span>Return</span>
+    </a>
+    <a href="#/history" data-nav="/history">
+      <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+      <span>History</span>
+    </a>
+    <a href="#/wallet" data-nav="/wallet">
+      <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/><path d="M6 6V5a2 2 0 0 1 2-2h8"/></svg>
+      <span>Wallet</span>
+    </a>
+  </nav>
+
+  <div id="toast-host" class="toast-host" aria-live="polite" aria-atomic="false"></div>
+  <div id="modal-root"></div>
+
+  <script src="js/pricing.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    /* If the sibling scripts could not be loaded (the usual cause is opening
+       this file from inside a ZIP archive), explain it instead of showing a
+       blank, unstyled page. */
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        if (window.Pricing && window.Store && window.UI && window.App) { return; }
+        var banner = document.createElement("div");
+        banner.setAttribute("role", "alert");
+        banner.style.cssText =
+          "position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;" +
+          "background:#f6f8fb;padding:24px;font:16px/1.55 Segoe UI,system-ui,Arial,sans-serif;color:#0b1220";
+        banner.innerHTML =
+          '<div style="max-width:760px;padding:28px 30px;border:2px solid #e11d48;border-radius:14px;background:#fff">' +
+          '<h1 style="margin:0 0 12px;font-size:24px;color:#be123c">The application cannot start from this location</h1>' +
+          '<p style="margin:0 0 12px">Its files — <code>js/pricing.js</code>, <code>js/store.js</code>, ' +
+          '<code>js/ui.js</code>, <code>js/admin.js</code>, <code>js/app.js</code> and <code>css/styles.css</code> — ' +
+          'were not found next to <code>index.html</code>.</p>' +
+          '<p style="margin:0 0 12px"><strong>Why:</strong> the page was opened from inside a ZIP archive ' +
+          '(the address bar starts with <code>C:\\Users\\...\\AppData\\Local\\Temp\\</code>). Windows extracts only ' +
+          'the single file you double-clicked, so the rest of the project is missing.</p>' +
+          '<p style="margin:0 0 6px"><strong>How to fix it:</strong></p>' +
+          '<ol style="margin:0 0 12px;padding-left:22px">' +
+          '<li>Close this tab.</li>' +
+          '<li>Right-click the ZIP and choose <strong>Extract All…</strong>, or use the <code>PBRental</code> folder on the Desktop.</li>' +
+          '<li>Open <code>index.html</code> from the extracted folder.</li>' +
+          '</ol></div>';
+        document.body.appendChild(banner);
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
