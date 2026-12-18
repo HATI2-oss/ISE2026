@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>Automated test suite · PBRental</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M17 5 8 18h6l-1 9 9-13h-6z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html#/stations" aria-label="Back to the PBRental application">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13.4 2 4.8 13.3h5.3L9 22l8.9-11.8h-5.5L13.4 2Z"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">PBRental</span>
+        <span class="brand-tagline">Power bank rental network · Kunming</span>
+      </span>
+    </a>
+    <span class="proto-badge">Test suite</span>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-actions">
+      <a class="btn ghost sm" href="index.html#/stations">Open application</a>
+    </div>
+  </header>
+
+  <main class="tests-main">
+    <div class="page-head">
+      <div class="page-head-text">
+        <div class="eyebrow">Automated verification</div>
+        <h1 class="page-title">Pricing &amp; rules test report</h1>
+        <p class="page-sub">
+          Every business rule is a pure function in <code>js/pricing.js</code>, so this page can assert the exact
+          numbers the UI uses. The store tests exercise the seeded <code>localStorage</code> document and restore
+          your demo data afterwards.
+        </p>
+      </div>
+      <div class="page-actions">
+        <button type="button" class="btn ghost" id="rerun">Run again</button>
+      </div>
+    </div>
+
+    <section class="tests-summary" aria-live="polite">
+      <div class="tests-summary-score" id="summary-score">
+        <strong>— / —</strong><span>assertions passed</span>
+      </div>
+      <div class="tests-progress" aria-hidden="true"><span id="summary-bar" style="width:0%"></span></div>
+      <div id="summary-detail" class="muted small">Running assertions…</div>
+      <span class="tests-badge" id="summary-badge">RUNNING</span>
+    </section>
+
+    <section class="card">
+      <div class="card-head card-head-pad">
+        <div>
+          <h2 class="card-title">Assertion results</h2>
+          <p class="muted small">Expected versus actual values, evaluated live in this browser.</p>
+        </div>
+        <span class="chip">No network · file:// compatible</span>
+      </div>
+      <div class="table-wrap">
+        <table class="table tests-table">
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>ID</th>
+              <th>Test case</th>
+              <th>Expected</th>
+              <th>Actual</th>
+              <th>Result (PASS/FAIL)</th>
+            </tr>
+          </thead>
+          <tbody id="test-rows">
+            <tr><td colspan="6"><div class="empty"><p>Running the suite…</p></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="tests-meta" id="suite-meta"></div>
+
+    <p class="tests-note">
+      The suite covers grace-period boundaries, block rounding, the daily cap, midnight splitting, deposit refunds,
+      lost-power-bank forfeits, overdue thresholds at 48 h / 72 h, battery and status availability, the single-active-rental
+      rule, full-station returns, wallet approval, and a persistence round-trip of the seeded store.
+      The test page backs up and restores <code>localStorage["pbrental.v1"]</code> so running it does not destroy your demo progress.
+    </p>
+
+    <noscript>
+      <div class="card card-pad" style="margin-top:18px">
+        <h2>JavaScript required</h2>
+        <p>The test runner needs JavaScript enabled.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <div id="toast-host" class="toast-host" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <script src="js/pricing.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/tests.js"></script>
+  <script>
+    /* If the sibling scripts could not be loaded (the usual cause is opening
+       this file from inside a ZIP archive), say so instead of hanging. */
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        if (window.PBRentalTests && window.Pricing) { return; }
+        var host = document.querySelector("main") || document.body;
+        host.innerHTML =
+          '<div style="max-width:780px;margin:48px auto;padding:28px 30px;border:2px solid #e11d48;' +
+          'border-radius:14px;background:#fff;font:16px/1.55 Segoe UI,system-ui,Arial,sans-serif;color:#0b1220">' +
+          '<h1 style="margin:0 0 12px;font-size:24px;color:#be123c">The test page cannot run from this location</h1>' +
+          '<p style="margin:0 0 12px">The files it needs — <code>js/pricing.js</code>, <code>js/store.js</code>, ' +
+          '<code>js/tests.js</code> and <code>css/styles.css</code> — were not found next to this page, so no assertion could run.</p>' +
+          '<p style="margin:0 0 12px"><strong>Why:</strong> the page was opened from inside a ZIP archive ' +
+          '(the address bar starts with <code>C:\\Users\\...\\AppData\\Local\\Temp\\</code>). Windows extracts only ' +
+          'the single file you double-clicked, so the rest of the project is missing.</p>' +
+          '<p style="margin:0 0 6px"><strong>How to fix it:</strong></p>' +
+          '<ol style="margin:0 0 12px;padding-left:22px">' +
+          '<li>Close this tab.</li>' +
+          '<li>Right-click the ZIP file and choose <strong>Extract All…</strong> (or copy the whole <code>PBRental</code> folder).</li>' +
+          '<li>Open <code>tests.html</code> from the extracted folder, not from the ZIP.</li>' +
+          '</ol>' +
+          '<p style="margin:0;color:#5b6b82;font-size:14px">Opening this file directly from a folder always works: ' +
+          'no server, no network, no installation.</p>' +
+          '</div>';
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
